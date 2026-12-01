@@ -128,12 +128,12 @@ async function updateMeetupData() {
       eventUpdated = true;
     }
 
-    const formattedTime = eventDate.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      timeZone: 'Asia/Kolkata',
-      timeZoneName: 'short'
-    });
+    const formattedTime = `${eventDate.toLocaleTimeString('en-IN', {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: 'Asia/Kolkata'
+})} IST`;
+
     if (eventData.currentEvent.time !== formattedTime) {
       eventData.currentEvent.time = formattedTime;
       eventUpdated = true;
