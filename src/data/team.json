@@ -38,18 +38,7 @@
     }
   ],
   "volunteers": [
-    {
-      "id": "yash-pawar",
-      "name": "Yash Pawar",
-      "role": "DevOps Engineer @deboistech",
-      "company": "Cloud Native Nashik Organizer",
-      "avatar": "/team/yash.png",
-      "socials": {
-        "linkedin": "https://www.linkedin.com/in/yash-sanjivkumar-pawar-862702287/",
-        "github": "https://github.com/yashpawar6849",
-        "twitter": "https://x.com/yashpawar6849"
-      }
-    },
+   
     {
       "id": "dishant-gandhi",
       "name": "Dishant Gandhi",
@@ -84,5 +73,124 @@
         "github": "https://github.com/ArtisticSyndrome"
       }
     }
-  ]
+  ],
+
+
+"volunteerTeam": [
+  {
+    "id": "Vaishnavi Phapale",
+    "name": "Vaishnavi Phapale",
+    "role": "Community Volunteer",
+    "bio": "Tech Enthusiast.",
+    "company": "",
+    "avatar": "/team/vaishnavi.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/vaishnavi-phapale-517499348",
+      "github": "GITHUhttps://github.com/vaishnavi19-webB_URL"
+     
+    }
+  },
+  {
+    "id": "Kavish Jain",
+    "name": "Kavish Jain",
+    "role": "Community Volunteer",
+    "bio": "Graphic Designer",
+    "company": "",
+    "avatar": "/team/kavish.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/kavish-jain-rocks?trk=contact-info",
+      "github": "https://github.com/kavenjaneL"
+    }
+  },
+  {
+    "id": "Sandesh Dawkhar",
+    "name": "Sandesh Dawkhar",
+    "role": "AI Engineer",
+    "bio": "Building Software, Systems ad AI Enabled Products",
+    "company": "",
+    "avatar": "/team/sandesh.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/sandesh13fr/",
+      "github": "https://github.com/Sandesh13fr/",
+      "instagram": "https://www.instagram.com/sandesh13fr"
+    }
+  },
+  {
+    "id": "Prachi Satbhai",
+    "name": "Prachi Satbhai",
+    "role": "AWS SBG Lead KBTCOE",
+    "bio": "DevOps & Cloud Native Enthusiast",
+    "company": "",
+    "avatar": "/team/Prachi.jpg",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/prachi-satbhai-2b8246322",
+      "github": "https://github.com/prachi-satbhai0741",
+      "twitter": "https://x.com/PrachiSatbhai"
+    }
+  },
+  {
+    "id": "Yash Satav",
+    "name": "Yash Satav",
+    "role": "Community Volunteer",
+    "bio": "Cloud & DevOps practitioner and Computer Engineering undergrad",
+    "company": "",
+    "avatar": "/team/Yash.jpg",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/yash-satav-627834384?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/satavyash59-lgtm",
+      "twitter": "https://x.com/yashn8zt"
+    }
+  },
+  {
+    "id": "Mansi Khedkar",
+    "name": "Mansi Khedkar",
+    "role": "Community Volunteer",
+    "bio": "Mern Stack Developer",
+    "company": "",
+    "avatar": "/team/mansi.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/mansi-k-9a5749345?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "github": "https://github.com/MansiKhedkar"
+    }
+  },
+  {
+    "id": "Aayush Jain",
+    "name": "Aayush Jain",
+    "role": "Community Volunteer",
+    "bio": "Tech Enthusiast",
+    "company": "",
+    "avatar": "/team/Aayush.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/ayush-jain-a80a06337?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/Aayushjain022006",
+      "instagram": "https://www.instagram.com/aayushjain__07?gwpx=c25hYzBybTloOTZn"
+    }
+  },
+  {
+    "id": "Khushi Patil",
+    "name": "Khushi Patil",
+    "role": "Community Volunteer",
+    "bio": "Mern Stack Developer",
+    "company": "",
+    "avatar": "/team/khushi.jpeg",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/patil-khushi/",
+      "github": "https://github.com/khushipatil01"
+    }
+  },
+  {
+    "id": "Mangalam Pandey",
+    "name": "Mangalam Pandey",
+    "role": "Community Volunteer",
+    "bio": "AI/ML & Tech Enthusiast",
+    "company": "",
+    "avatar": "/team/mangalam.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/mangalam-pandey-804398312/",
+      "github": "https://github.com/mangalampandey7024-arch",
+      "instagram": "https://www.instagram.com/pandeyjiionlyy/?hl=en"
+    }
+  }
+]
+
 }

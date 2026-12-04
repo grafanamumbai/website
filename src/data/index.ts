@@ -116,6 +116,7 @@ export interface TeamMember {
   name: string;
   role: string;
   company?: string;
+  bio?: string;
   avatar?: string;
   socials?: Record<string, string | undefined>;
 }
@@ -175,6 +176,7 @@ export interface CommunityData {
   contests: ContestItem[];
   gallery: GalleryItem[];
   faqs: FaqItem[];
+  volunteerTeam: TeamMember[];
 }
 
 export const communityData: CommunityData = {
@@ -188,6 +190,7 @@ export const communityData: CommunityData = {
   speakers: speakersData as unknown as Speaker[],
   coreTeam: (teamData.coreTeam || []) as unknown as TeamMember[],
   volunteers: (teamData.volunteers || []) as unknown as TeamMember[],
+  volunteerTeam: (teamData.volunteerTeam || []) as unknown as TeamMember[],
   sponsors: (sponsorsData.sponsors || []) as unknown as Sponsor[],
 } as CommunityData;
 

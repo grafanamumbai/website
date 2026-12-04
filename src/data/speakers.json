@@ -14,15 +14,18 @@
     "featured": true
   },
   {
-    "id": "yash-kalwani",
-    "name": "Yash Kalwani",
-    "role": "DevOps & Observability Engineer",
+    "id": "yash pawar",
+    "name": "Yash Pawar",
+    "role": "DevOps Engineer @deboistech",
     "company": "Community Speaker",
-    "topic": "Prometheus & Loki at Scale",
-    "bio": "Specializes in high-volume metrics ingestion, query optimization, and alerting architectures.",
-    "avatar": "/speaker2.png",
+    
+    "bio": "Cloud Native Nashik Organizer.",
+    "avatar": "/team/yash.png",
     "socials": {
-      "linkedin": "https://www.linkedin.com/in/kalwani-yash/"
+      "linkedin": "https://www.linkedin.com/in/yash-sanjivkumar-pawar-862702287/",
+        "github": "https://github.com/yashpawar6849",
+        "twitter": "https://x.com/yashpawar6849"
+      
     },
     "featured": true
   },

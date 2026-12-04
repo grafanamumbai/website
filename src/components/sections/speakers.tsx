@@ -60,7 +60,7 @@ export default function SpeakersSection({ n, tone }: { n?: string; tone?: Tone }
       intro="Practitioners sharing what they run, what broke, and what they would do differently."
     >
       {speakers.length > 0 ? (
-        <SpeakerScroller label="Speakers">
+        <SpeakerScroller label="Speakers" >
           {speakers.map((s) => (
             <SpeakerCard key={s.id} speaker={s} />
           ))}
