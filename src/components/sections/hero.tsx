@@ -1,162 +1,156 @@
-'use client';
 
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import communityData from '@/data';
 import { GrotMascot } from '@/components/icons';
 
 export default function HeroSection() {
-  const { chapter, currentEvent, socials } = communityData;
-  const { hasUpcomingEvent } = currentEvent;
-
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    if (!hasUpcomingEvent || !currentEvent.targetDateISO) return;
-
-    const target = new Date(currentEvent.targetDateISO).getTime();
-
-    const updateCountdown = () => {
-      const now = new Date().getTime();
-      const difference = target - now;
-
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60),
-        });
-      } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
-  }, [currentEvent.targetDateISO, hasUpcomingEvent]);
-
-  const showCountdown =
-    hasUpcomingEvent && currentEvent.targetDateISO && new Date(currentEvent.targetDateISO).getTime() > new Date().getTime();
-  const pad = (n: number) => String(n).padStart(2, '0');
+  const { chapter, socials } = communityData;
 
   const stats = [
-    { label: 'members', value: chapter.stats.members },
-    { label: 'meetups held', value: chapter.stats.meetups },
-    { label: 'speakers hosted', value: chapter.stats.speakers },
-    { label: 'to attend', value: 'Free' },
+    { label: 'Members', value: chapter.stats.members },
+    { label: 'Meetups held', value: chapter.stats.meetups },
+    { label: 'Speakers hosted', value: chapter.stats.speakers },
+    { label: 'To attend', value: 'Free' },
   ];
 
   return (
-    <section className="pt-10 sm:pt-14 lg:pt-20">
+    <section className="relative isolate overflow-hidden pt-12 sm:pt-16 lg:pt-20">
+      {/* Decorative background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-10 -z-10 h-72 w-72 rounded-full bg-brand/40 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 bottom-0 -z-10 h-72 w-72 rounded-full bg-ember/10 blur-3xl"
+      />
+
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
 
-          {/* Copy */}
+          {/* Introduction */}
           <div className="lg:col-span-6">
-            <p className="label">Mumbai chapter · powered by Grafana Labs</p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-green-600" />
+              <span className="text-sm font-medium">
+                Mumbai chapter · Open to everyone
+              </span>
+            </div>
 
-            <h1 className="mt-5 text-[clamp(2.75rem,6.2vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.03em]">
-              {hasUpcomingEvent ? (
-                currentEvent.title
-              ) : (
-                <>
-                  Free meetups for Mumbai&apos;s{' '}
-                  <span className="bg-[linear-gradient(transparent_60%,#F05A28_60%,#F05A28_92%,transparent_92%)] px-1 -mx-1">
-                    observability
-                  </span>{' '}
-                  crowd.
-                </>
-              )}
+            <h1 className="mt-7 max-w-2xl text-[clamp(3rem,6.5vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+              Where Mumbai explores
+              <span className="relative mt-2 block w-fit font-display italic font-semibold text-ember">
+                Observability.
+                <span
+                  aria-hidden
+                  className="absolute -bottom-2 left-0 h-1 w-full -rotate-2 rounded-full bg-ember"
+                />
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-[34rem] text-lg text-ink-soft sm:text-xl">
-              {hasUpcomingEvent
-                ? `${currentEvent.edition}. ${currentEvent.theme}.`
-                : 'Talks and demos on Grafana, Prometheus, Loki, Tempo and OpenTelemetry, from people who run them in production. Anyone can come. Nobody pays.'}
+            <p className="mt-9 max-w-[34rem] text-lg leading-relaxed text-ink-soft sm:text-xl">
+              Talks, hands-on workshops and a community that loves Grafana.
+              Meet engineers, exchange ideas, learn new things and build
+              together.
             </p>
 
-            {hasUpcomingEvent && (
-              <dl className="mt-8 grid max-w-xl grid-cols-1 border-y-2 border-ink sm:grid-cols-3 sm:divide-x sm:divide-rule">
-                {[
-                  ['Date', currentEvent.date],
-                  ['Time', currentEvent.time],
-                  ['Venue', currentEvent.venue.name],
-                ].map(([k, v]) => (
-                  <div key={k} className="py-3 sm:px-4 sm:first:pl-0">
-                    <dt className="label">{k}</dt>
-                    <dd className="mt-0.5 font-display text-lg font-medium leading-snug">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a href="#about" className="btn btn-primary">
+                Explore Community <span aria-hidden>→</span>
+              </a>
 
-            {showCountdown && (
-              <p className="label mt-4 tabular-nums" aria-label="Time until the meetup">
-                starts in {timeLeft.days}d {pad(timeLeft.hours)}h {pad(timeLeft.minutes)}m {pad(timeLeft.seconds)}s
-              </p>
-            )}
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
-                href={hasUpcomingEvent ? currentEvent.registration.rsvpUrl : socials.meetup}
+                href={socials.meetup}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="link font-semibold"
               >
-                {hasUpcomingEvent ? 'RSVP on Meetup' : 'Join the Meetup group'} <span aria-hidden>→</span>
-              </a>
-              <a href={socials.cfp} target="_blank" rel="noopener noreferrer" className="link font-medium">
-                Give a talk
+                Join the Meetup
               </a>
             </div>
           </div>
 
-          {/* Photos from past meetups, with Grot standing on the stack */}
+          {/* Creative photo collage */}
           <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-[36rem] pb-14 pr-4 sm:pb-16 lg:max-w-none lg:pr-0">
-              <figure className="print -rotate-[1.5deg]">
-                <div className="relative aspect-[4/3] overflow-hidden bg-paper-deep">
-                  <Image
-                    src="/photos/event-2.jpg"
-                    alt="Attendees and speakers of the CSI-VIT x Grafana x MumPy tech conference on stage together"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 560px, 90vw"
-                    className="object-cover"
-                  />
-                </div>
-              </figure>
-              <figure className="print absolute -bottom-0 left-[-2%] hidden w-[42%] rotate-[3deg] sm:block">
-                <div className="relative aspect-[4/3] overflow-hidden bg-paper-deep">
+            <div className="relative mx-auto min-h-[390px] max-w-[36rem] sm:min-h-[470px]">
+
+              {/* Decorative circle */}
+              <div
+                aria-hidden
+                className="absolute right-2 top-8 h-64 w-64 rounded-full bg-brand/50 sm:right-8 sm:h-80 sm:w-80"
+              />
+
+              {/* Small photo */}
+              <figure className="absolute left-0 top-5 z-20 w-[43%] -rotate-6 border-2 border-ink bg-paper p-2 shadow-[4px_5px_0px_#F05A28]">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src="/photos/event-5.jpg"
-                    alt="A packed room waving at the camera at GrafanaCon"
+                    alt="People attending a Grafana community event"
                     fill
-                    sizes="240px"
+                    sizes="(min-width: 1024px) 240px, 43vw"
                     className="object-cover"
                   />
                 </div>
               </figure>
-              <div className="pointer-events-none absolute -bottom-2 right-0 w-[40%] max-w-[15rem] sm:right-[-2%]">
-                <GrotMascot variant="hat" eager animate={false} className="h-full w-full drop-shadow-[0_10px_14px_rgba(60,40,10,0.35)]" />
+
+              {/* Main photo */}
+              <figure className="absolute right-1 top-24 z-10 w-[85%] rotate-2 border-2 border-ink bg-paper p-2 shadow-[8px_8px_0px_#F05A28] sm:right-3 sm:top-20">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src="/photos/event-2.jpg"
+                    alt="Grafana community members at a technology event"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 480px, 85vw"
+                    className="object-cover"
+                  />
+                </div>
+              </figure>
+
+              {/* Decorative sparkle */}
+              <span
+                aria-hidden
+                className="absolute right-1 top-2 z-30 rotate-12 text-5xl font-bold text-ember"
+              >
+                ✳
+              </span>
+
+              <span
+                aria-hidden
+                className="absolute bottom-24 left-2 z-30 -rotate-12 text-4xl font-bold text-ink"
+              >
+                ✳
+              </span>
+
+              {/* Grot mascot */}
+              <div className="pointer-events-none absolute -bottom-2 right-0 z-30 w-[38%] max-w-[13rem]">
+                <GrotMascot
+                  variant="hat"
+                  eager
+                  animate={false}
+                  className="h-full w-full drop-shadow-[0_10px_14px_rgba(60,40,10,0.3)]"
+                />
+              </div>
+
+              {/* Community badge */}
+              <div className="absolute bottom-3 left-2 z-30 rounded-full border-2 border-ink bg-paper px-4 py-2 shadow-[3px_3px_0px_#FBBC05] sm:left-6">
+                <span className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
+                  <span className="h-2.5 w-2.5 rounded-full bg-green-600" />
+                  Built by the community
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Facts, as a plain strip */}
-        <dl className="mt-14 grid grid-cols-2 border-y border-ink/80 sm:mt-16 md:grid-cols-4 md:divide-x md:divide-rule">
-          {stats.map((s) => (
-            <div key={s.label} className="px-1 py-5 md:px-6 md:first:pl-0">
-              <dd className="font-display text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">{s.value}</dd>
-              <dt className="label mt-1">{s.label}</dt>
+        {/* Community statistics */}
+        <dl className="mt-12 grid grid-cols-2 border-y border-ink/80 sm:mt-16 md:grid-cols-4 md:divide-x md:divide-rule">
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-2 py-6 md:px-6 md:first:pl-0">
+              <dd className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                {stat.value}
+              </dd>
+              <dt className="label mt-1">{stat.label}</dt>
             </div>
           ))}
         </dl>

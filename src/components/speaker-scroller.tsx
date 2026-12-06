@@ -1,45 +1,104 @@
+
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 
-// Horizontal row of speaker cards with previous/next buttons. Also scrolls with touch, trackpad and the keyboard.
-export default function SpeakerScroller({ children, label }: { children: React.ReactNode; label: string }) {
+export default function SpeakerScroller({
+  children,
+  label,
+}: {
+  children: ReactNode;
+  label: string;
+}) {
   const track = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
+  const paused = useRef(false);
+  const pauseUntil = useRef(0);
 
-  const update = useCallback(() => {
+  const move = useCallback((dir: -1 | 1) => {
     const el = track.current;
     if (!el) return;
-    setAtStart(el.scrollLeft < 8);
-    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+
+    if (dir === -1) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (el.scrollLeft >= maxScroll - 5) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      el.scrollBy({
+        left: Math.min(400, el.clientWidth * 0.8),
+        behavior: 'smooth',
+      });
+    }
+
+    pauseUntil.current = performance.now() + 1500;
   }, []);
 
   useEffect(() => {
-    update();
     const el = track.current;
-    el?.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      el?.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [update]);
+    if (!el) return;
 
-  const scrollBy = (dir: -1 | 1) =>
-    track.current?.scrollBy({ left: dir * Math.min(440, track.current.clientWidth * 0.8), behavior: 'smooth' });
+    let frame = 0;
+    let previousTime = 0;
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    const animate = (time: number) => {
+      if (!previousTime) previousTime = time;
+
+      const delta = Math.min(time - previousTime, 40);
+      previousTime = time;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+
+      if (
+        !reducedMotion.matches &&
+        !paused.current &&
+        time >= pauseUntil.current &&
+        maxScroll > 0
+      ) {
+        el.scrollLeft += (30 * delta) / 1000;
+
+        if (el.scrollLeft >= maxScroll - 1) {
+          el.scrollLeft = 0;
+          pauseUntil.current = time + 500;
+        }
+      }
+
+      frame = requestAnimationFrame(animate);
+    };
+
+    frame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const arrow =
-    'flex h-10 w-10 items-center justify-center rounded-md border border-ink/60 text-lg transition-[background-color,opacity] hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink';
+    'flex h-10 w-10 items-center justify-center rounded-md border border-ink/60 text-lg transition-colors hover:bg-ink hover:text-paper';
 
   return (
-    <div>
-      <div className="mb-5 flex justify-end gap-2">
-        <button type="button" className={arrow} aria-label="Previous speakers" onClick={() => scrollBy(-1)} disabled={atStart}>
-          <span aria-hidden>←</span>
+    <div className="w-full min-w-0">
+      <div className="mb-4 flex justify-end gap-2">
+        <button
+          type="button"
+          className={arrow}
+          aria-label={`Previous ${label}`}
+          onClick={() => move(-1)}
+        >
+          ←
         </button>
-        <button type="button" className={arrow} aria-label="Next speakers" onClick={() => scrollBy(1)} disabled={atEnd}>
-          <span aria-hidden>→</span>
+
+        <button
+          type="button"
+          className={arrow}
+          aria-label={`Next ${label}`}
+          onClick={() => move(1)}
+        >
+          →
         </button>
       </div>
 
@@ -48,9 +107,14 @@ export default function SpeakerScroller({ children, label }: { children: React.R
         tabIndex={0}
         role="region"
         aria-label={label}
-        // Stays inside the page container like every other section: cards clip at the content edges on both sides.
-        // The scrollbar is hidden; the arrows, touch, trackpad and keyboard scroll.
-        className="scrollbar-none flex items-stretch gap-6 overflow-x-auto pb-5"
+        onMouseEnter={() => {
+          paused.current = true;
+        }}
+        onMouseLeave={() => {
+          paused.current = false;
+          pauseUntil.current = performance.now() + 500;
+        }}
+        className="scrollbar-none flex w-full min-w-0 flex-nowrap items-stretch gap-4 overflow-x-auto pb-4"
       >
         {children}
       </div>
