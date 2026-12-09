@@ -7,9 +7,9 @@
     "time": "9:00 am IST",
     "targetDateISO": "2026-12-19T09:00:00+05:30",
     "venue": {
-      "name": "TBA",
-      "address": "Venue details to be announced soon",
-      "mapUrl": ""
+      "name": "A.P.Shah Institute of Technology (APSIT), Thane.",
+      "address": "",
+      "mapUrl": "https://maps.app.goo.gl/pa88DS9ZQrV5DrHK6"
     },
     "registration": {
       "isOpen": false,
@@ -23,7 +23,7 @@
   "schedule": [
     
   {
-    "time": "09:00 AM - 10:30 AM",
+    "time": "8:30 AM - 10:30 AM",
     "title": "Registration and Networking",
     "speaker": "",
     "description": "Participant check-in, attendance confirmation, team verification and informal networking.",

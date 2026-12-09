@@ -40,7 +40,7 @@
       "id": "merge-rise",
       "name": "Merge & Rise",
       "type": "Community Partner",
-      "logo": "",
+      "logo": "/merge&rise.png",
       "url": "https://linktr.ee/mergenrise",
       "linktree": "https://linktr.ee/mergenrise",
       "description": "A developer community fostering open-source collaboration, hands-on learning, and career mentorship.",
@@ -52,35 +52,59 @@
       }
     },
     {
-      "id": "women-in-cloud-native",
-      "name": "Women in Cloud Native",
+      "id": "cncf-mumbai",
+      "name": "CNCF Mumbai",
       "type": "Community Partner",
-      "logo": "",
-      "url": "https://linktr.ee/womenincloudnative",
-      "linktree": "https://linktr.ee/womenincloudnative",
-      "description": "Empowering women and underrepresented engineers to learn, lead, and contribute to cloud-native technologies.",
+      "logo": "/cncf.png",
+      "url": "",
+      "description": "Cloud Native Community.",
       "socials": {
-        "linktree": "https://linktr.ee/womenincloudnative",
-        "linkedin": "https://www.linkedin.com/company/womenincloudnative/",
-        "twitter": "https://twitter.com/wicn_community",
-        "website": "https://linktr.ee/womenincloudnative"
+        "linktree": "https://linktr.ee/cncfmumbai",
+        "linkedin": "https://www.linkedin.com/company/cloudnative-mumbai/",
+        "instagram": "https://www.instagram.com/cloudnativemumbai/"
       }
     }
   ],
   "collaborationPartners": [
     {
-      "id": "devx",
-      "name": "DevX",
-      "type": "Venue & Coworking Partner",
-      "logo": "",
-      "url": "https://devx.work/",
-      "linktree": "https://devx.work/",
-      "description": "Premium managed coworking spaces, enterprise offices, and community event venue in Mumbai.",
+      "id": "js-community-india",
+      "name": "JS Community India",
+      "type": "Community Partner",
+      "logo": "/jscommunity.png",
+      "url": "",
+      "linktree": "https://jscommunityindia/",
+      "description": "Community for Devlopers.",
       "socials": {
-        "website": "https://devx.work/",
-        "linkedin": "https://www.linkedin.com/company/devx-work/",
-        "twitter": "https://twitter.com/devx_work",
-        "instagram": "https://www.instagram.com/devx.work/"
+        "linkedin": "https://www.linkedin.com/company/js-india-community/",
+        "instagram": "https://www.instagram.com/jscommunityindia/"
+      }
+    },
+        {
+      "id": "deboistech",
+      "name": "deboistech",
+      "type": "Sponser Partner",
+      "logo": "/deboistech.png",
+      "url": "https://devx.work/",
+      "linktree": "https://deboistech/",
+      "description": "Deboistech is an IT services company providing innovative and scalable technology solutions, including cloud services, IT consulting, network management, and technical support.",
+      "socials": {
+        "website": "https://www.deboistech.in/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAWGGytleHRuA2FlbQIxMQBwZG9mAmZkaWQWUTwK4mYTlPjPPcGIQMcjMDMRAg13l3NydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp7xGdlleUxPdTHKByxfvn_W1guWwBvy87onxG4eoCZ7RugAG7UpNc8YLSM5D_aem_b5HnG6tgQGcJes90YLVdJw",
+        "linkedin": "https://www.linkedin.com/company/deboistech/",
+        "instagram": "https://www.instagram.com/deboistech.in/"
+      }
+    },
+        {
+      "id": "hackculture",
+      "name": "HackCulture",
+      "type": "Platform Partner",
+      "logo": "/hackculture.png",
+      "url": "https://hackculture.io/",
+      "linktree": "https://jscommunityindia/",
+      "description": "HackCulture is a corporate innovation and capability-building platform focused on driving innovation, technology adoption, and talent.",
+      "socials": {
+        "website": "https://hackculture.io/",
+        "linkedin": "https://www.linkedin.com/company/hackculture/",
+        "instagram": "https://www.instagram.com/hackculture.io/"
       }
     },
     {

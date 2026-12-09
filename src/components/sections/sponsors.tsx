@@ -80,8 +80,23 @@ export default function SponsorsSection({ n, tone }: { n?: string; tone?: Tone }
           <h3 className="font-display text-2xl font-semibold tracking-[-0.01em]">Community and collaboration partners</h3>
           <ul className="mt-5 border-t border-ink">
             {allPartners.map((p) => (
-              <li key={p.id} className="grid gap-4 border-b border-rule py-6 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6">
-                <Logo name={p.name} src={p.logo} size="h-14 w-14" />
+              <li
+  key={p.id}
+  className={`grid gap-4 border-b border-rule py-6 ${
+    ['js-community-india', 'deboistech', 'hackculture'].includes(p.name)
+      ? 'sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6'
+      : 'sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-x-6'
+  } `}
+>
+                <Logo
+  name={p.name}
+  src={p.logo}
+  size={
+    ['js-community-india', 'deboistech', 'hackculture'].includes(p.name)
+      ? 'h-16 w-16'
+      : 'h-14 w-14'
+  }
+/>
                 <div>
                   <p className="flex flex-wrap items-baseline gap-x-3">
                     <span className="font-display text-xl font-semibold tracking-[-0.01em]">{p.name}</span>
