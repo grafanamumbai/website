@@ -52,17 +52,6 @@
       }
     },
     {
-      "id": "inshirah-shaikh",
-      "name": "Inshirah Shaikh",
-      "role": "Community Volunteer",
-      "company": "Tech Enthusiast",
-      "avatar": "/team/inshirah.png",
-      "socials": {
-        "linkedin": "https://www.linkedin.com/in/inshirah-shaikh",
-        "github": "https://github.com/inshirah-01"
-      }
-    },
-    {
       "id": "vedant-wagh",
       "name": "Vedant Wagh",
       "role": "SDE @deboistech",
