@@ -86,7 +86,7 @@
     "avatar": "/team/vaishnavi.png",
     "socials": {
       "linkedin": "https://www.linkedin.com/in/vaishnavi-phapale-517499348",
-      "github": "GITHUhttps://github.com/vaishnavi19-webB_URL"
+      "github": "https://github.com/vaishnavi19-web"
      
     }
   },
@@ -172,7 +172,7 @@
     "role": "Community Volunteer",
     "bio": "Mern Stack Developer",
     "company": "",
-    "avatar": "/team/khushi.jpeg",
+    "avatar": "/team/khushi.png",
     "socials": {
       "linkedin": "https://www.linkedin.com/in/patil-khushi/",
       "github": "https://github.com/khushipatil01"
@@ -189,6 +189,57 @@
       "linkedin": "https://www.linkedin.com/in/mangalam-pandey-804398312/",
       "github": "https://github.com/mangalampandey7024-arch",
       "instagram": "https://www.instagram.com/pandeyjiionlyy/?hl=en"
+    }
+  },
+{
+    "id": "Manisha Choudhary",
+    "name": "Manisha Choudhary",
+    "role": "Community Volunteer",
+    "bio": "AI Enthusiast",
+    "company": "",
+    "avatar": "/team/manisha.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/manisha-choudhary-b77a86287",
+      "github": "https://github.com/2004-mannu",
+      "instagram": "https://www.instagram.com/maanu_80_?fqnt=djRidnd2MDFzZGx1"
+    }
+  },
+  {
+    "id": "Vansh Jain",
+    "name": "Vansh Jain",
+    "role": "Graphic Designer",
+    "bio": "Cloud Computing & Tech Enthusiast",
+    "company": "",
+    "avatar": "/team/vansh.png",
+    "socials": {
+      "linkedin": "http://www.linkedin.com/in/vansh-jain-b545503b6",
+      "github": "https://github.com/thehacker4133",
+      "instagram": "https://www.instagram.com/vanshjain_4133/"
+    }
+  },
+  {
+    "id": "Dhiti Varma",
+    "name": "Dhiti Varma",
+    "role": "Community Volunteer",
+    "bio": "Software Engineer",
+    "company": "",
+    "avatar": "/team/dhiti.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/dhiti-varma-b85697362/",
+      "github": "https://github.com/d-v-88"
+    }
+  },
+  {
+    "id": "Om Pisal",
+    "name": "Om Pisal",
+    "role": "Community Volunteer",
+    "bio": "GenAI & AI/ML Enthusiast",
+    "company": "",
+    "avatar": "/team/ompisal.png",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/om-pisal-aa937b32a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "github": "https://github.com/ompisal02",
+      "instagram": "https://www.instagram.com/ompisal02?lqvp=MWxjc21xd3JmOXhucw=="
     }
   }
 ]
