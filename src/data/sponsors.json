@@ -42,13 +42,12 @@
       "type": "Community Partner",
       "logo": "/merge&rise.png",
       "url": "https://linktr.ee/mergenrise",
-      "linktree": "https://linktr.ee/mergenrise",
+      "linktree": "https://linktr.ee/mergeandrise",
       "description": "A developer community fostering open-source collaboration, hands-on learning, and career mentorship.",
       "socials": {
         "linktree": "https://linktr.ee/mergenrise",
         "linkedin": "https://www.linkedin.com/company/merge-rise/",
-        "twitter": "https://twitter.com/mergenrise",
-        "website": "https://linktr.ee/mergenrise"
+        "twitter": "https://twitter.com/mergenrise"
       }
     },
     {
@@ -56,7 +55,7 @@
       "name": "CNCF Mumbai",
       "type": "Community Partner",
       "logo": "/cncf.png",
-      "url": "",
+      "url": "https://ocgroups.dev/cncf/group/cncfmumbai",
       "description": "Cloud Native Community.",
       "socials": {
         "linktree": "https://linktr.ee/cncfmumbai",
@@ -84,11 +83,11 @@
       "name": "deboistech",
       "type": "Sponser Partner",
       "logo": "/deboistech.png",
-      "url": "https://devx.work/",
+      "url": "https://www.deboistech.in/",
       "linktree": "https://deboistech/",
       "description": "Deboistech is an IT services company providing innovative and scalable technology solutions, including cloud services, IT consulting, network management, and technical support.",
       "socials": {
-        "website": "https://www.deboistech.in/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAWGGytleHRuA2FlbQIxMQBwZG9mAmZkaWQWUTwK4mYTlPjPPcGIQMcjMDMRAg13l3NydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp7xGdlleUxPdTHKByxfvn_W1guWwBvy87onxG4eoCZ7RugAG7UpNc8YLSM5D_aem_b5HnG6tgQGcJes90YLVdJw",
+        "website": "https://www.deboistech.in/",
         "linkedin": "https://www.linkedin.com/company/deboistech/",
         "instagram": "https://www.instagram.com/deboistech.in/"
       }
@@ -99,7 +98,7 @@
       "type": "Platform Partner",
       "logo": "/hackculture.png",
       "url": "https://hackculture.io/",
-      "linktree": "https://jscommunityindia/",
+      "linktree": "https://linktr.ee/HackCulture",
       "description": "HackCulture is a corporate innovation and capability-building platform focused on driving innovation, technology adoption, and talent.",
       "socials": {
         "website": "https://hackculture.io/",
@@ -111,12 +110,12 @@
       "id": "indierepair",
       "name": "IndieRepair",
       "type": "Collaboration Partner",
-      "logo": "",
-      "url": "https://indierepair.com/",
+      "logo": "/indierepair.png",
+      "url": "https://indirepair.in/",
       "linktree": "https://indierepair.com/",
       "description": "Promoting right-to-repair, hardware open-source initiatives, and developer repair ecosystems.",
       "socials": {
-        "website": "https://indierepair.com/",
+        "website": "https://indirepair.in/",
         "linkedin": "https://www.linkedin.com/company/indierepair/",
         "twitter": "https://twitter.com/indierepair"
       }
