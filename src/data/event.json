@@ -7,8 +7,8 @@
     "time": "9:00 am IST",
     "targetDateISO": "2026-12-19T09:00:00+05:30",
     "venue": {
-      "name": "A.P.Shah Institute of Technology (APSIT), Thane.",
-      "address": "",
+      "name": "TBA",
+      "address": "Venue details to be announced soon",
       "mapUrl": "https://maps.app.goo.gl/pa88DS9ZQrV5DrHK6"
     },
     "registration": {
@@ -21,70 +21,68 @@
     "eventType": "Community Meetup"
   },
   "schedule": [
-    
-  {
-    "time": "8:30 AM - 10:30 AM",
-    "title": "Registration and Networking",
-    "speaker": "",
-    "description": "Participant check-in, attendance confirmation, team verification and informal networking.",
-    "type": "welcome"
-  },
-  {
-    "time": "10:30 AM",
-    "title": "Event Commencement",
-    "speaker": "",
-    "description": "Welcome, event introduction, overview of the day and participant instructions.",
-    "type": "welcome"
-  },
-  {
-    "time": "10:30 AM - 11:30 AM",
-    "title": "Lightning Talks",
-    "speaker": "",
-    "description": "Focused talks on observability fundamentals, metrics, logs, traces, monitoring tools and practical engineering perspectives.",
-    "type": "talk"
-  },
-  {
-    "time": "11:30 AM - 12:00 PM",
-    "title": "Problem Statement Release",
-    "speaker": "",
-    "description": "Release of the challenge, objectives, scope, rules, constraints, expected deliverables and evaluation criteria.",
-    "type": "talk"
-  },
-  {
-    "time": "12:00 PM - 01:00 PM",
-    "title": "Lunch Break & Networking",
-    "speaker": "",
-    "description": "Lunch and refreshment break.",
-    "type": "break"
-  },
-  {
-    "time": "01:00 PM - 03:30 PM",
-    "title": "Hackathon Build Phase",
-    "speaker": "",
-    "description": "Teams analyze the challenge, develop and test their solutions, configure telemetry and dashboards, and prepare a working submission. Mentors provide technical guidance during the build period.",
-    "type": "workshop"
-  },
-  {
-    "time": "03:30 PM - 04:30 PM",
-    "title": "Team Demonstrations, Judging and Evaluation",
-    "speaker": "",
-    "description": "Teams present their approach, implementation and observability outcomes. Judges assess problem understanding, technical execution, observability practices, practical impact and presentation; the panel consolidates its evaluation.",
-    "type": "contest"
-  },
-  {
-    "time": "04:30 PM - 05:00 PM",
-    "title": "Prize Distribution",
-    "speaker": "",
-    "description": "Announcement of results, recognition of winning teams and prize distribution.",
-    "type": "contest"
-  },
-  {
-    "time": "05:00 PM - 05:30 PM",
-    "title": "Closing Ceremony",
-    "speaker": "",
-    "description": "Closing remarks, acknowledgements, group photographs and formal conclusion of the event.",
-    "type": "networking"
-  }
-]
-
+    {
+      "time": "8:30 AM - 10:30 AM",
+      "title": "Registration and Networking",
+      "speaker": "",
+      "description": "Participant check-in, attendance confirmation, team verification and informal networking.",
+      "type": "welcome"
+    },
+    {
+      "time": "10:30 AM",
+      "title": "Event Commencement",
+      "speaker": "",
+      "description": "Welcome, event introduction, overview of the day and participant instructions.",
+      "type": "welcome"
+    },
+    {
+      "time": "10:30 AM - 11:30 AM",
+      "title": "Lightning Talks",
+      "speaker": "",
+      "description": "Focused talks on observability fundamentals, metrics, logs, traces, monitoring tools and practical engineering perspectives.",
+      "type": "talk"
+    },
+    {
+      "time": "11:30 AM - 12:00 PM",
+      "title": "Problem Statement Release",
+      "speaker": "",
+      "description": "Release of the challenge, objectives, scope, rules, constraints, expected deliverables and evaluation criteria.",
+      "type": "talk"
+    },
+    {
+      "time": "12:00 PM - 01:00 PM",
+      "title": "Lunch Break & Networking",
+      "speaker": "",
+      "description": "Lunch and refreshment break.",
+      "type": "break"
+    },
+    {
+      "time": "01:00 PM - 03:30 PM",
+      "title": "Hackathon Build Phase",
+      "speaker": "",
+      "description": "Teams analyze the challenge, develop and test their solutions, configure telemetry and dashboards, and prepare a working submission. Mentors provide technical guidance during the build period.",
+      "type": "workshop"
+    },
+    {
+      "time": "03:30 PM - 04:30 PM",
+      "title": "Team Demonstrations, Judging and Evaluation",
+      "speaker": "",
+      "description": "Teams present their approach, implementation and observability outcomes. Judges assess problem understanding, technical execution, observability practices, practical impact and presentation; the panel consolidates its evaluation.",
+      "type": "contest"
+    },
+    {
+      "time": "04:30 PM - 05:00 PM",
+      "title": "Prize Distribution",
+      "speaker": "",
+      "description": "Announcement of results, recognition of winning teams and prize distribution.",
+      "type": "contest"
+    },
+    {
+      "time": "05:00 PM - 05:30 PM",
+      "title": "Closing Ceremony",
+      "speaker": "",
+      "description": "Closing remarks, acknowledgements, group photographs and formal conclusion of the event.",
+      "type": "networking"
+    }
+  ]
 }
