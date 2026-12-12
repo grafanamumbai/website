@@ -27,11 +27,10 @@
       "linktree": "https://linktr.ee/grafanamumbai",
       "description": "The official open-source observability and cloud engineering chapter in Mumbai.",
       "socials": {
-        "website": "https://www.grafanafriendsmumbai.in/",
-        "meetup": "https://www.meetup.com/grafana-and-friends-mumbai/",
-        "linkedin": "https://www.linkedin.com/in/grafana-user-group-mumbai-50149b386/",
-        "twitter": "https://twitter.com/grafanamumbai",
-        "instagram": "https://www.instagram.com/grafanamumbai?igsh=Mmhqcnh3Zmd2bmU5",
+        "website": "https://www.grafanafriendsmumbai.in",
+        "meetup": "https://www.meetup.com/grafana-and-friends-mumbai",
+        "linkedin": "https://www.linkedin.com/company/grafana-friends-mumbai",
+        "instagram": "https://www.instagram.com/grafanamumbai",
         "slack": "https://grafana.slack.com/archives/C01FMSQ6A8L",
         "github": "https://github.com/grafanamumbai"
       }
