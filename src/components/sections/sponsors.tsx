@@ -7,13 +7,23 @@ import { driveThumb, socialLabel } from '@/lib/social';
 import SpeakerScroller from '@/components/speaker-scroller';
 import Chapter, { type Tone } from './chapter';
 
-// Logo on a light tile; falls back to the first letter if the image is missing or fails.
-function Logo({ name, src, size }: { name: string; src?: string; size: string }) {
+// Transparent logo slot; falls back to the first letter if the image is missing or fails.
+function Logo({
+  name,
+  src,
+  size,
+  tile = false,
+}: {
+  name: string;
+  src?: string;
+  size: string;
+  tile?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const url = driveThumb(src);
 
   return (
-    <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-rule bg-[#fffdf8] ${size}`}>
+    <div className={`flex shrink-0 items-center justify-center overflow-hidden ${tile ? 'rounded-[10px] border border-rule bg-[#fffdf8]' : ''} ${size}`}>
       {url && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -22,7 +32,7 @@ function Logo({ name, src, size }: { name: string; src?: string; size: string })
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="h-full w-full object-contain p-1.5"
+          className={`h-full w-full object-contain ${tile ? 'p-1.5' : ''}`}
         />
       ) : (
         <span className="font-display text-xl font-semibold text-ember">
@@ -153,7 +163,7 @@ export default function SponsorsSection({
             <Logo
               name={featuredPartner.name}
               src={featuredPartner.logo}
-              size="h-20 w-36"
+              size="h-20 w-60"
             />
 
             <div>
@@ -200,6 +210,7 @@ export default function SponsorsSection({
                           name={partner.name}
                           src={partner.logo}
                           size="h-28 w-full"
+                          tile
                         />
                       </a>
                     ) : (
@@ -207,6 +218,7 @@ export default function SponsorsSection({
                         name={partner.name}
                         src={partner.logo}
                         size="h-28 w-full"
+                        tile
                       />
                     )}
                   </div>

@@ -1,122 +1,181 @@
-
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent, PointerEvent, ReactNode, WheelEvent } from 'react';
+
+const SCROLL_SPEED = 30;
+const RESUME_DELAY = 250;
 
 export default function SpeakerScroller({
   children,
   label,
+  fitTeamCards = false,
 }: {
   children: ReactNode;
   label: string;
+  fitTeamCards?: boolean;
 }) {
-  const track = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const originalGroup = useRef<HTMLDivElement>(null);
+  const [canLoop, setCanLoop] = useState(false);
   const paused = useRef(false);
-  const pauseUntil = useRef(0);
+  const hovered = useRef(false);
+  const focused = useRef(false);
+  const pointerActive = useRef(false);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const previousFrameTime = useRef(0);
 
-  const move = useCallback((dir: -1 | 1) => {
-    const el = track.current;
-    if (!el) return;
+  const pause = useCallback(() => {
+    paused.current = true;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  }, []);
 
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 0) return;
+  const resumeSoon = useCallback(() => {
+    if (hovered.current || focused.current || pointerActive.current) return;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => {
+      paused.current = false;
+      previousFrameTime.current = 0;
+    }, RESUME_DELAY);
+  }, []);
 
-    if (dir === -1) {
-      el.scrollTo({ left: 0, behavior: 'smooth' });
-    } else if (el.scrollLeft >= maxScroll - 5) {
-      el.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      el.scrollBy({
-        left: Math.min(400, el.clientWidth * 0.8),
-        behavior: 'smooth',
-      });
-    }
+  const resumeNow = useCallback(() => {
+    if (hovered.current || focused.current || pointerActive.current) return;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    paused.current = false;
+    previousFrameTime.current = 0;
+  }, []);
 
-    pauseUntil.current = performance.now() + 1500;
+  const handlePointerDown = useCallback((_event: PointerEvent<HTMLDivElement>) => {
+    pointerActive.current = true;
+    pause();
+  }, [pause]);
+
+  const handlePointerEnd = useCallback(() => {
+    resumeSoon();
+  }, [resumeSoon]);
+
+  const handleWheel = useCallback((_event: WheelEvent<HTMLDivElement>) => {
+    pause();
+    resumeSoon();
+  }, [pause, resumeSoon]);
+
+  const handleKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) return;
+    pause();
+    resumeSoon();
+  }, [pause, resumeSoon]);
+
+  useEffect(() => {
+    const el = viewport.current;
+    const group = originalGroup.current;
+    if (!el || !group) return;
+
+    const measure = () => setCanLoop(group.scrollWidth > el.clientWidth + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(group);
+    measure();
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const el = track.current;
-    if (!el) return;
+    const el = viewport.current;
+    const group = originalGroup.current;
+    if (!el || !group) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
-    let previousTime = 0;
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
     const animate = (time: number) => {
-      if (!previousTime) previousTime = time;
+      if (!previousFrameTime.current) previousFrameTime.current = time;
+      const delta = Math.min(time - previousFrameTime.current, 40);
+      previousFrameTime.current = time;
 
-      const delta = Math.min(time - previousTime, 40);
-      previousTime = time;
-
-      const maxScroll = el.scrollWidth - el.clientWidth;
-
+      const loopWidth = group.getBoundingClientRect().width;
       if (
         !reducedMotion.matches &&
         !paused.current &&
-        time >= pauseUntil.current &&
-        maxScroll > 0
+        loopWidth > el.clientWidth &&
+        loopWidth > 0
       ) {
-        el.scrollLeft += (30 * delta) / 1000;
-
-        if (el.scrollLeft >= maxScroll - 1) {
-          el.scrollLeft = 0;
-          pauseUntil.current = time + 500;
-        }
+        el.scrollLeft += (SCROLL_SPEED * delta) / 1000;
+        if (el.scrollLeft >= loopWidth) el.scrollLeft %= loopWidth;
       }
 
       frame = requestAnimationFrame(animate);
     };
 
-    frame = requestAnimationFrame(animate);
+    const start = () => {
+      cancelAnimationFrame(frame);
+      previousFrameTime.current = 0;
+      frame = requestAnimationFrame(animate);
+    };
 
-    return () => cancelAnimationFrame(frame);
+    start();
+    reducedMotion.addEventListener('change', start);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      reducedMotion.removeEventListener('change', start);
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    };
   }, []);
-
-  const arrow =
-    'flex h-10 w-10 items-center justify-center rounded-md border border-ink/60 text-lg transition-colors hover:bg-ink hover:text-paper';
 
   return (
     <div className="w-full min-w-0">
-      <div className="mb-4 flex justify-end gap-2">
-        <button
-          type="button"
-          className={arrow}
-          aria-label={`Previous ${label}`}
-          onClick={() => move(-1)}
-        >
-          ←
-        </button>
-
-        <button
-          type="button"
-          className={arrow}
-          aria-label={`Next ${label}`}
-          onClick={() => move(1)}
-        >
-          →
-        </button>
-      </div>
-
       <div
-        ref={track}
+        ref={viewport}
         tabIndex={0}
         role="region"
         aria-label={label}
+        aria-roledescription="carousel"
         onMouseEnter={() => {
-          paused.current = true;
+          hovered.current = true;
+          pause();
         }}
         onMouseLeave={() => {
-          paused.current = false;
-          pauseUntil.current = performance.now() + 500;
+          hovered.current = false;
+          resumeNow();
         }}
-        className="scrollbar-none flex w-full min-w-0 flex-nowrap items-stretch gap-4 overflow-x-auto pb-4"
+        onFocus={() => {
+          focused.current = true;
+          pause();
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            focused.current = false;
+            resumeNow();
+          }
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerUp={() => {
+          pointerActive.current = false;
+          handlePointerEnd();
+        }}
+        onPointerCancel={() => {
+          pointerActive.current = false;
+          handlePointerEnd();
+        }}
+        onWheel={handleWheel}
+        onKeyDown={handleKeyDown}
+        className={`${fitTeamCards ? 'team-carousel-container' : ''} scrollbar-none flex w-full min-w-0 flex-nowrap overflow-x-auto pb-4 touch-pan-x`}
       >
-        {children}
+        <div
+          ref={originalGroup}
+          className="flex shrink-0 flex-nowrap items-stretch gap-4 pr-4"
+        >
+          {children}
+        </div>
+        {canLoop && (
+          <div
+            aria-hidden="true"
+            inert
+            className="flex shrink-0 flex-nowrap items-stretch gap-4 pr-4"
+          >
+            {children}
+          </div>
+        )}
       </div>
     </div>
   );
