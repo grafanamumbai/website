@@ -31,7 +31,7 @@ export default function HeroSection() {
           {/* Introduction */}
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-green-600" />
+              <span aria-hidden="true" className="status-indicator relative inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-green-600" />
               <span className="text-sm font-medium">
                 Mumbai chapter · Open to everyone
               </span>

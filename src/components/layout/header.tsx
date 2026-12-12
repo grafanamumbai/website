@@ -66,13 +66,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-rule bg-paper/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
-        <Link href="/" className="flex shrink-0 items-center gap-3">
-          <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-ink/15">
-            <Image src="/grafana-logo.png" alt="" fill sizes="40px" className="object-cover" />
-          </span>
-          <span className="font-display text-lg font-semibold leading-none tracking-[-0.01em]">
-            {chapter.name}
-          </span>
+        <Link href="/" aria-label={`${chapter.name} home`} className="flex shrink-0 items-center rounded-sm transition-opacity hover:opacity-90">
+          <Image
+            src="/grafana-friends-mumbai-wordmark.png"
+            alt="Grafana & Friends Mumbai"
+            width={180}
+            height={60}
+            sizes="(max-width: 374px) 132px, (max-width: 639px) 150px, (max-width: 1279px) 164px, 180px"
+            priority
+            className="h-auto origin-left scale-110 w-[132px] xs:w-[150px] sm:w-[164px] xl:w-[180px]"
+          />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-6 xl:flex">

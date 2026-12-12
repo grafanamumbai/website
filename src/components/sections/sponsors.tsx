@@ -13,17 +13,19 @@ function Logo({
   src,
   size,
   tile = false,
+  imageClassName = '',
 }: {
   name: string;
   src?: string;
   size: string;
   tile?: boolean;
+  imageClassName?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const url = driveThumb(src);
 
   return (
-    <div className={`flex shrink-0 items-center justify-center overflow-hidden ${tile ? 'rounded-[10px] border border-rule bg-[#fffdf8]' : ''} ${size}`}>
+    <div className={`flex shrink-0 items-center justify-center ${tile ? 'overflow-hidden rounded-[10px] border border-rule bg-[#fffdf8]' : imageClassName ? 'overflow-visible' : ''} ${size}`}>
       {url && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -32,7 +34,7 @@ function Logo({
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className={`h-full w-full object-contain ${tile ? 'p-1.5' : ''}`}
+          className={`h-full w-full object-contain ${tile ? 'p-1.5' : ''} ${imageClassName}`}
         />
       ) : (
         <span className="font-display text-xl font-semibold text-ember">
@@ -164,6 +166,7 @@ export default function SponsorsSection({
               name={featuredPartner.name}
               src={featuredPartner.logo}
               size="h-20 w-60"
+              imageClassName="origin-left scale-[1.6]"
             />
 
             <div>
