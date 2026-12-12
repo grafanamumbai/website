@@ -38,7 +38,7 @@ function Links({
 
 function MemberCard({ member }: { member: TeamMember }) {
   return (
-    <article className="flex h-full w-[calc(100%-1rem)] max-w-[290px] shrink-0 flex-col border-t border-ink pt-6 md:w-[calc((100%-2rem)/3)] md:max-w-none">
+    <article className="team-carousel-card flex h-full max-w-[290px] shrink-0 flex-col border-t border-ink pt-6">
       <PersonPhoto
         name={member.name}
         avatar={member.avatar}
@@ -90,7 +90,7 @@ export default function CoreTeamSection({
     >
       {/* Core Team */}
       <div className="w-full min-w-0">
-        <SpeakerScroller label="Core Team">
+        <SpeakerScroller label="Core Team" fitTeamCards>
           {coreTeam.map((member) => (
             <MemberCard key={member.id} member={member} />
           ))}
@@ -105,7 +105,7 @@ export default function CoreTeamSection({
           </h3>
 
           <div className="mt-5">
-            <SpeakerScroller label="Core Members">
+            <SpeakerScroller label="Core Members" fitTeamCards>
               {volunteers.map((member) => (
                 <MemberCard key={member.id} member={member} />
               ))}
@@ -122,7 +122,7 @@ export default function CoreTeamSection({
           </h3>
 
           <div className="mt-5">
-            <SpeakerScroller label="Volunteers" >
+            <SpeakerScroller label="Volunteers" fitTeamCards>
               {volunteerTeam.map((member) => (
                 <MemberCard key={member.id} member={member} />
               ))}

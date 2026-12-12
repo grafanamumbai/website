@@ -9,7 +9,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
   const links = Object.entries(speaker.socials ?? {}).filter(([, url]) => url);
 
   return (
-    <article className="grid w-[min(25rem,80vw)] shrink-0 grid-cols-[6rem_minmax(0,1fr)] content-start gap-5 border-t border-ink pt-6">
+    <article className="grid h-[26rem] w-[min(25rem,80vw)] shrink-0 grid-cols-[6rem_minmax(0,1fr)] content-start gap-5 border-t border-ink pt-6">
       <PersonPhoto
         name={speaker.name}
         avatar={speaker.avatar}
@@ -17,8 +17,8 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
         className="w-24"
       />
       <div className="min-w-0">
-        <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.01em]">{speaker.name}</h3>
-        <p className="label mt-1.5">
+        <h3 title={speaker.name} className="line-clamp-2 font-display text-2xl font-semibold leading-tight tracking-[-0.01em]">{speaker.name}</h3>
+        <p title={`${speaker.role}${speaker.company ? ` · ${speaker.company}` : ''}`} className="label mt-1.5 line-clamp-2">
           {speaker.role}
           {speaker.company ? ` · ${speaker.company}` : ''}
         </p>
@@ -26,10 +26,10 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
         {speaker.topic && (
           <p className="mt-4">
             <span className="label block">Talk</span>
-            <span className="font-display text-lg font-medium leading-snug">{speaker.topic}</span>
+            <span title={speaker.topic} className="line-clamp-3 font-display text-lg font-medium leading-snug">{speaker.topic}</span>
           </p>
         )}
-        {speaker.bio && <p className="mt-3 text-[0.9375rem] text-ink-soft">{speaker.bio}</p>}
+        {speaker.bio && <p title={speaker.bio} className="mt-3 line-clamp-3 text-[0.9375rem] text-ink-soft">{speaker.bio}</p>}
 
         {links.length > 0 && (
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">

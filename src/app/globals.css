@@ -122,15 +122,49 @@
     @apply bg-[#fffdf8] p-1.5 sm:p-2;
     box-shadow: 0 1px 2px rgba(60, 40, 10, 0.18), 0 22px 30px -14px rgba(60, 40, 10, 0.4);
   }
+
+  .team-carousel-container {
+    container: team-carousel / inline-size;
+  }
+
+  .team-carousel-card {
+    width: min(290px, calc(100cqw - 2rem));
+  }
+
+  @container team-carousel (min-width: 40rem) {
+    .team-carousel-card {
+      width: min(290px, calc((100cqw - 3rem) / 3));
+    }
+  }
 }
 
 @layer utilities {
+  .status-indicator::after {
+    position: absolute;
+    inset: -3px;
+    border: 1px solid rgb(22 163 74 / 55%);
+    border-radius: 9999px;
+    content: "";
+    animation: status-wave 1.8s ease-out infinite;
+  }
+
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
   .scrollbar-none {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+}
+
+@keyframes status-wave {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
   }
 }
 
