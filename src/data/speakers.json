@@ -18,8 +18,8 @@
     "name": "Afzal Hassan",
     "role": "DevOps Engineer",
     "company": "Community Speaker",
-    "topic": "From Metrics to Intelligence: Building an Observable System with Grafana, Prometheus & AI",
-    "bio": "Afzal Hassan is a DevOps Engineer and community speaker passionate about cloud-native technologies, observability, and AI-driven operations. He enjoys building practical solutions.",
+    "topic": "The 3 AM Page: A hands-on observability workshop with Docker, Prometheus & Grafana.",
+    "bio": "DevOps Engineer, cloud-native enthusiast, and open-source contributor passionate about observability, automation, and AI-driven infrastructure.",
     "avatar": "/team/afzal.png",
     "socials": {
       "linkedin": "https://www.linkedin.com/in/iemafzalhassan",
