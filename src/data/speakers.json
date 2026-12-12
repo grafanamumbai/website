@@ -19,7 +19,8 @@
     "role": "DevOps Engineer",
     "company": "Community Speaker",
     "topic": "The 3 AM Page: A hands-on observability workshop with Docker, Prometheus & Grafana.",
-    "bio": "DevOps Engineer, cloud-native enthusiast, and open-source contributor passionate about observability, automation, and AI-driven infrastructure.",
+    "bio": "DevOps Engineer, cloud-native enthusiast, and open-source contributor working across cloud-native infrastructure, Kubernetes, automation, and observability.",
+  "avatar": "/team/afzal.png",
     "avatar": "/team/afzal.png",
     "socials": {
       "linkedin": "https://www.linkedin.com/in/iemafzalhassan",
